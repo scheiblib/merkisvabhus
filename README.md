@@ -37,6 +37,14 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run build:pages`     | Build the GitHub Pages demo (base `/merkisvabhus/`) |
+| `npm run preview:pages`   | Preview the GitHub Pages demo build              |
+
+## 🌐 GitHub Pages demo
+
+Pushing to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds with `DEPLOY_TARGET=gh-pages` and publishes to `https://scheiblib.github.io/merkisvabhus/`. The demo is marked `noindex`, so it won't compete with the production domain.
+
+Internal links must go through `url()` from [`src/utils/url.ts`](src/utils/url.ts) so they work under the `/merkisvabhus/` sub-path, e.g. `<a href={url('/kapcsolat/')}>`.
 
 ## 👀 Want to learn more?
 

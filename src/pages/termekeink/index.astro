@@ -1,0 +1,57 @@
+---
+import { url } from '../../utils/url';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TermekKartya from '../../components/TermekKartya.astro';
+
+const termekek = (await getCollection('termekek')).sort(
+  (a, b) => a.data.sorrend - b.data.sorrend
+);
+---
+
+<Base
+  cim="Termékeink"
+  leiras="Házi füstölt kolbász, szalonna, sonka és disznósajt — kézzel készítve, sváb családi recept alapján, Mérken."
+>
+  <section class="szakasz">
+    <div class="keret">
+      <p class="cimke">Termékeink</p>
+      <h1 class="oldal-cim">Amit a füstölőből kiveszünk</h1>
+      <p class="vezeto oldal-vezeto">
+        Minden termékünk ugyanabból a három dologból készül: jó húsból,
+        fűszerből és időből. A többi már csak türelem.
+      </p>
+
+      <div class="racs termek-racs">
+        {termekek.map((t) => <TermekKartya termek={t} />)}
+      </div>
+
+      <aside class="megjegyzes">
+        <h2>Rendelés</h2>
+        <p>
+          Webshopot nem üzemeltetünk. A rendelést telefonon vagy e-mailben
+          vesszük fel — így pontosan tudjuk mondani, miből mennyi van éppen
+          készleten, és mikor tudod átvenni.
+        </p>
+        <a href={url('/kapcsolat/')} class="gomb">Kapcsolatfelvétel</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .oldal-cim { margin-block: var(--hely-2) var(--hely-3); }
+  .oldal-vezeto { max-width: var(--szeles-szoveg); }
+  .termek-racs { margin-top: var(--hely-5); }
+
+  .megjegyzes {
+    margin-top: var(--hely-5);
+    padding: var(--hely-4);
+    background: var(--szen);
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    max-width: var(--szeles-szoveg);
+  }
+  .megjegyzes h2 { font-size: var(--t-l); margin-bottom: var(--hely-2); }
+  .megjegyzes p { color: var(--pergamen); margin-bottom: var(--hely-3); }
+</style>

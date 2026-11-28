@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  cim="Adatkezelési tájékoztató"
+  leiras="Tájékoztatás a merkisvabhus.hu oldalon megadott személyes adatok kezeléséről."
+>
+  <section class="szakasz">
+    <div class="keret szoveg-oszlop jogi">
+      <p class="cimke">Jogi információk</p>
+      <h1>Adatkezelési tájékoztató</h1>
+
+      <div class="figyelmeztetes">
+        <strong>Minta, nem jogi tanács.</strong> Ez egy kiindulási váz. Mielőtt
+        élesben megy az oldal, nézesd át valakivel, aki ért hozzá — különösen,
+        ha hírlevelet vagy egyéb adatkezelést is terveztek.
+      </div>
+
+      <h2>1. Az adatkezelő</h2>
+      <p>
+        [KITÖLTENDŐ – cégnév], székhely: {site.cim.iranyitoszam} {site.cim.varos},
+        {' '}{site.cim.utca}, e-mail: <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>2. Milyen adatot kezelünk és miért?</h2>
+      <p>
+        A weboldal kapcsolatfelvételi űrlapján megadott <strong>név</strong>,
+        <strong>e-mail cím</strong>, opcionálisan <strong>telefonszám</strong> és
+        az <strong>üzenet szövege</strong> kezelésére kerül sor, kizárólag abból a
+        célból, hogy a megkeresésedre válaszolni tudjunk.
+      </p>
+
+      <h2>3. Az adatkezelés jogalapja</h2>
+      <p>
+        A GDPR 6. cikk (1) bekezdés a) pontja szerinti <strong>hozzájárulás</strong>,
+        amelyet az űrlap elküldése előtti jelölőnégyzet bepipálásával adsz meg.
+        A hozzájárulásodat bármikor visszavonhatod a fenti e-mail címen.
+      </p>
+
+      <h2>4. Meddig őrizzük meg?</h2>
+      <p>
+        A megkeresés lezárását követő legfeljebb 1 évig, azt követően töröljük.
+      </p>
+
+      <h2>5. Kinek adjuk tovább?</h2>
+      <p>
+        Az űrlap technikai feldolgozását a <strong>Web3Forms</strong> szolgáltatás
+        végzi, a weboldal tárhelyét a [KITÖLTENDŐ – tárhelyszolgáltató] biztosítja.
+        Rajtuk kívül harmadik félnek nem adjuk át az adataidat, és marketing
+        célra nem használjuk fel.
+      </p>
+
+      <h2>6. Sütik (cookie-k)</h2>
+      <p>
+        Ez a weboldal <strong>nem használ sütiket</strong>, és nem futtat
+        felhasználókövető szkriptet. Nincs rajta Google Analytics, nincs
+        közösségi média pixel.
+      </p>
+
+      <h2>7. Milyen jogaid vannak?</h2>
+      <p>
+        Kérheted a rólad tárolt adatok másolatát, helyesbítését vagy törlését,
+        tiltakozhatsz az adatkezelés ellen, és bármikor visszavonhatod a
+        hozzájárulásodat. Írj a fenti e-mail címre — 30 napon belül válaszolunk.
+      </p>
+
+      <h2>8. Jogorvoslat</h2>
+      <p>
+        Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz
+        fordulhatsz (1055 Budapest, Falk Miksa utca 9-11.,
+        <a href="https://naih.hu" target="_blank" rel="noopener noreferrer"> naih.hu</a>),
+        illetve bírósághoz.
+      </p>
+
+      <p class="datum">Hatályos: [KITÖLTENDŐ – dátum]</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jogi h1 { margin-block: var(--hely-2) var(--hely-4); }
+  .jogi h2 { margin-block: var(--hely-4) var(--hely-2); font-size: var(--t-l); }
+  .jogi p { color: var(--pergamen); margin-bottom: var(--hely-2); }
+  .jogi strong { color: var(--tejszin); }
+  .datum { margin-top: var(--hely-4); color: var(--fust); font-size: var(--t-s); font-style: italic; }
+  .figyelmeztetes {
+    border: 1px solid color-mix(in srgb, var(--sargarez) 45%, transparent);
+    background: color-mix(in srgb, var(--sargarez) 10%, transparent);
+    color: var(--pergamen);
+    padding: var(--hely-3);
+    border-radius: var(--ív);
+    font-size: var(--t-s);
+  }
+  .figyelmeztetes strong { color: var(--sargarez); }
+</style>

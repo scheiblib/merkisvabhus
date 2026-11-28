@@ -1,0 +1,134 @@
+---
+import { url } from '../utils/url';
+import Base from '../layouts/Base.astro';
+
+const lepesek = [
+  { szam: '01', cim: 'Kiválasztás', szoveg: 'Csak olyan húst dolgozunk fel, amit ismerünk. Minden darabot kézbe veszünk, mielőtt eldöntjük, mi lesz belőle.' },
+  { szam: '02', cim: 'Pácolás', szoveg: 'Száraz sózás, fokhagymával és borókával. Hetekig áll, forgatjuk, figyeljük. Sietni itt nem lehet.' },
+  { szam: '03', cim: 'Fűszerezés', szoveg: 'Szegedi édesnemes paprika, frissen tört fokhagyma, bors, kömény. Semmi más, semmi felesleges.' },
+  { szam: '04', cim: 'Füstölés', szoveg: 'Bükkfa, hideg füst, napokon át. Ez az a lépés, amit semmilyen géppel nem lehet lerövidíteni.' },
+  { szam: '05', cim: 'Érlelés', szoveg: 'Szellős, hűvös kamrában pihen, amíg készen nem lesz. Nem akkor, amikor nekünk jó — akkor, amikor neki.' },
+];
+---
+
+<Base
+  cim="Rólunk"
+  leiras="Több mint 20 éve készítünk sváb füstölt húsokat Mérken, a nagyszüleinktől örökölt recept alapján."
+>
+  <section class="szakasz">
+    <div class="keret">
+      <p class="cimke">Rólunk</p>
+      <h1 class="oldal-cim">A füstölés nem munka.<br /><em>Mesterség.</em></h1>
+
+      <div class="szoveg-oszlop proza">
+        <p>
+          Több mint húsz éve készítünk füstölt húsokat Mérken, egy eredeti
+          sváb recept alapján, amit a nagyszüleinktől örököltünk. Nem
+          változtattunk rajta, mert nem is kellett.
+        </p>
+        <p>
+          Nálunk nincs futószalag. Minden darabot kézzel válogatunk ki,
+          kézzel fűszerezünk, és kézzel akasztunk a füstölőbe — úgy, ahogy
+          régen, türelemmel és odafigyeléssel. Ami nálunk készül, azt egy
+          ember csinálta, nem egy program.
+        </p>
+        <p>
+          Nem teszünk a termékeinkbe olyan összetevőt, amit a saját
+          asztalunkra sem tennénk. Nincs adalékanyag, nincs tartósítószer,
+          nincs gyorsító. Csak jó hús, fűszer, füst és idő.
+        </p>
+        <p class="vezeto">Mert a jó hús nem igényel mást, csak tisztességet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A füstölés útja: vízszintes, scroll-snap idővonal -->
+  <section class="szakasz szakasz--tolgy szakasz--szakadt">
+    <div class="keret">
+      <p class="cimke">A füstölés útja</p>
+      <h2 class="utvonal-cim">Öt lépés, amiből egyiket sem hagyjuk ki</h2>
+    </div>
+
+    <ol class="utvonal" aria-label="A füstölés folyamata">
+      {
+        lepesek.map((l) => (
+          <li class="lepes">
+            <span class="lepes__szam">{l.szam}</span>
+            <h3 class="lepes__cim">{l.cim}</h3>
+            <p class="lepes__szoveg">{l.szoveg}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="szakasz">
+    <div class="keret szoveg-oszlop">
+      <h2>Hol találsz minket?</h2>
+      <p class="proza-p">
+        Mérken, Szabolcs-Szatmár-Bereg megyében dolgozunk. Nincs boltunk a
+        főutcán, és nem szállítunk futárral az ország másik végébe — aki
+        tőlünk vásárol, az jellemzően ismer minket, vagy ismer valakit, aki
+        ismer.
+      </p>
+      <a href={url('/kapcsolat/')} class="gomb">Kapcsolat és nyitvatartás</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .oldal-cim { margin-block: var(--hely-2) var(--hely-4); }
+  .oldal-cim em { font-style: italic; color: var(--parazs); font-weight: 400; }
+
+  .proza p { color: var(--pergamen); margin-bottom: var(--hely-3); }
+  .proza .vezeto { color: var(--sargarez); margin-top: var(--hely-4); }
+
+  .proza p:first-of-type::first-letter {
+    font-family: var(--betu-display);
+    font-size: 3.6em;
+    float: left;
+    line-height: 0.82;
+    padding-right: 0.12em;
+    padding-top: 0.06em;
+    color: var(--paprika);
+    font-weight: 600;
+  }
+
+  .utvonal-cim { margin-block: var(--hely-2) var(--hely-4); }
+
+  /* Vízszintesen görgethető idővonal, scroll-snappel */
+  .utvonal {
+    display: flex;
+    gap: var(--hely-3);
+    list-style: none;
+    margin: 0;
+    padding: 0 max(1.25rem, (100vw - var(--szeles)) / 2) var(--hely-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tolgy-vilagos) transparent;
+  }
+
+  .lepes {
+    scroll-snap-align: start;
+    flex: 0 0 min(19rem, 78vw);
+    background: var(--korom);
+    border: 1px solid var(--tolgy-vilagos);
+    border-top: 2px solid var(--paprika);
+    border-radius: var(--ív);
+    padding: var(--hely-3);
+  }
+
+  .lepes__szam {
+    font-family: var(--betu-display);
+    font-size: var(--t-xl);
+    color: color-mix(in srgb, var(--sargarez) 70%, transparent);
+    display: block;
+    line-height: 1;
+  }
+
+  .lepes__cim { margin-block: var(--hely-2) 0.5rem; font-size: var(--t-l); }
+  .lepes__szoveg { color: var(--pergamen); font-size: var(--t-s); }
+
+  .proza-p { color: var(--pergamen); margin-block: var(--hely-3); }
+</style>

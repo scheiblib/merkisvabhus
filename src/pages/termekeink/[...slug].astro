@@ -1,0 +1,236 @@
+---
+import { url } from '../../utils/url';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (async () => {
+  const termekek = await getCollection('termekek');
+  return termekek.map((termek) => ({
+    params: { slug: termek.id },
+    props: { termek },
+  }));
+}) satisfies GetStaticPaths;
+
+const { termek } = Astro.props;
+const { Content } = await render(termek);
+const d = termek.data;
+
+const termekJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: d.nev,
+  description: d.rovidLeiras,
+  category: d.kategoria,
+  brand: { '@type': 'Brand', name: site.nev },
+};
+---
+
+<Base cim={d.nev} leiras={d.rovidLeiras}>
+  <script
+    slot="fej"
+    type="application/ld+json"
+    set:html={JSON.stringify(termekJsonLd)}
+    is:inline
+  />
+
+  <article class="szakasz">
+    <div class="keret">
+      <nav class="morzsa" aria-label="Morzsamenü">
+        <a href={url('/termekeink/')}>← Vissza a termékekhez</a>
+      </nav>
+
+      <div class="termek">
+        <div class="termek__media" style={`view-transition-name: termek-${termek.id}`}>
+          {
+            d.kep ? (
+              <Image
+                src={d.kep}
+                alt={d.kepAlt || d.nev}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 60rem) 34rem, 92vw"
+                class="termek__kep"
+              />
+            ) : (
+              <div class="termek__helyorzo" aria-hidden="true">
+                <span>Fotó hamarosan</span>
+              </div>
+            )
+          }
+        </div>
+
+        <div class="termek__fo">
+          <p class="cimke">{d.kategoria}</p>
+          <h1>{d.nev}</h1>
+          <p class="vezeto">{d.rovidLeiras}</p>
+
+          {
+            d.elerhetoseg !== 'állandó' && (
+              <p class="allapot" data-allapot={d.elerhetoseg}>
+                {d.elerhetoseg === 'szezonális'
+                  ? 'Szezonális termék — érdeklődj az aktuális készletről.'
+                  : 'Jelenleg elfogyott.'}
+              </p>
+            )
+          }
+
+          <div class="proza">
+            <Content />
+          </div>
+
+          <a href={url('/kapcsolat/')} class="gomb">Érdeklődöm</a>
+        </div>
+
+        <aside class="termek__adatok">
+          <h2>Termékadatok</h2>
+          <dl>
+            <div><dt>Kiszerelés</dt><dd>{d.kiszereles}</dd></div>
+            <div><dt>Füstölés</dt><dd>{d.fustoles}</dd></div>
+            <div><dt>Eltarthatóság</dt><dd>{d.eltarthatosag}</dd></div>
+            <div>
+              <dt>Összetevők</dt>
+              <dd>{d.osszetevok.join(', ')}</dd>
+            </div>
+            <div>
+              <dt>Allergének</dt>
+              <dd>{d.allergenek.length ? d.allergenek.join(', ') : 'Nincs ismert allergén.'}</dd>
+            </div>
+          </dl>
+          <p class="termek__labjegyzet">
+            Adalékanyagot és tartósítószert nem használunk.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .morzsa {
+    margin-bottom: var(--hely-4);
+    font-size: var(--t-s);
+  }
+  .morzsa a { color: var(--fust); text-decoration: none; }
+  .morzsa a:hover { color: var(--parazs); }
+
+  .termek {
+    display: grid;
+    gap: var(--hely-4);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .termek {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas:
+        'media fo'
+        'adatok fo';
+      column-gap: var(--hely-5);
+    }
+    .termek__media { grid-area: media; position: sticky; top: 6rem; }
+    .termek__fo { grid-area: fo; }
+    .termek__adatok { grid-area: adatok; }
+  }
+
+  .termek__media {
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--tolgy);
+  }
+
+  .termek__kep { width: 100%; height: 100%; object-fit: cover; }
+
+  .termek__helyorzo {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--fust);
+    font-size: var(--t-xs);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    background: repeating-linear-gradient(
+      45deg, transparent 0 10px,
+      color-mix(in srgb, var(--tolgy-vilagos) 45%, transparent) 10px 11px);
+  }
+
+  .termek__fo h1 { margin-block: var(--hely-2) var(--hely-3); }
+
+  .allapot {
+    margin-top: var(--hely-3);
+    padding: 0.7em 1em;
+    border-radius: var(--ív);
+    font-size: var(--t-s);
+    border: 1px solid color-mix(in srgb, var(--sargarez) 45%, transparent);
+    background: color-mix(in srgb, var(--sargarez) 10%, transparent);
+    color: var(--sargarez);
+  }
+  .allapot[data-allapot='elfogyott'] {
+    border-color: color-mix(in srgb, var(--fust) 55%, transparent);
+    background: color-mix(in srgb, var(--fust) 10%, transparent);
+    color: var(--pergamen);
+  }
+
+  .proza {
+    margin-block: var(--hely-4);
+    color: var(--pergamen);
+    max-width: var(--szeles-szoveg);
+  }
+  .proza :global(p) { margin-bottom: var(--hely-3); }
+  .proza :global(strong) { color: var(--tejszin); }
+
+  /* Díszes iniciálé az első bekezdésen — nyomdai hatás */
+  .proza :global(p:first-of-type::first-letter) {
+    font-family: var(--betu-display);
+    font-size: 3.4em;
+    float: left;
+    line-height: 0.82;
+    padding-right: 0.1em;
+    padding-top: 0.06em;
+    color: var(--paprika);
+    font-weight: 600;
+  }
+
+  .termek__adatok {
+    background: var(--szen);
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    padding: var(--hely-3);
+  }
+
+  .termek__adatok h2 {
+    font-size: var(--t-xs);
+    font-family: var(--betu-szoveg);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sargarez);
+    margin-bottom: var(--hely-3);
+  }
+
+  .termek__adatok dl { margin: 0; display: grid; gap: var(--hely-2); }
+  .termek__adatok div {
+    display: grid;
+    gap: 0.15rem;
+    padding-bottom: var(--hely-2);
+    border-bottom: 1px solid color-mix(in srgb, var(--tolgy-vilagos) 55%, transparent);
+  }
+  .termek__adatok div:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .termek__adatok dt {
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fust);
+  }
+  .termek__adatok dd { margin: 0; font-size: var(--t-s); color: var(--pergamen); }
+
+  .termek__labjegyzet {
+    margin-top: var(--hely-3);
+    font-size: var(--t-xs);
+    color: var(--fust);
+    font-style: italic;
+  }
+</style>

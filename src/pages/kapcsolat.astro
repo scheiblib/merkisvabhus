@@ -1,0 +1,254 @@
+---
+import { url } from '../utils/url';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const terkepUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
+  `${site.cim.iranyitoszam} ${site.cim.varos}, ${site.cim.utca}`
+)}`;
+---
+
+<Base
+  cim="Kapcsolat"
+  leiras="Mérki Sváb Hús elérhetőségei: cím, telefonszám, e-mail és nyitvatartás. Rendelésfelvétel telefonon és e-mailben."
+>
+  <section class="szakasz">
+    <div class="keret">
+      <p class="cimke">Kapcsolat</p>
+      <h1 class="oldal-cim">Keress minket bátran</h1>
+      <p class="vezeto oldal-vezeto">
+        Webshopot nem üzemeltetünk. Hívj fel, vagy írj — megmondjuk, miből
+        mennyi van, és mikor tudod átvenni.
+      </p>
+
+      <div class="kapcsolat">
+        <!-- Elérhetőségek -->
+        <div class="doboz">
+          <h2>Elérhetőség</h2>
+          <dl class="adatok">
+            <div>
+              <dt>Cím</dt>
+              <dd>
+                {site.cim.iranyitoszam} {site.cim.varos}, {site.cim.utca}
+                <a class="terkep-link" href={terkepUrl} target="_blank" rel="noopener noreferrer">
+                  Megnyitás térképen ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Telefon</dt>
+              <dd><a href={`tel:${site.telefonLink}`}>{site.telefon}</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+                  @merkisvabhus ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Nyitvatartás -->
+        <div class="doboz">
+          <h2>Nyitvatartás</h2>
+          <dl class="adatok">
+            {
+              site.nyitvatartas.map((n) => (
+                <div class="nyitva">
+                  <dt>{n.nap}</dt>
+                  <dd>{n.ido}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="labjegyzet">
+            Nagyobb mennyiséget érdemes előre egyeztetni, mert nem minden
+            termék van mindig készleten.
+          </p>
+        </div>
+      </div>
+
+      <!-- Űrlap -->
+      <div class="urlap-blokk">
+        <h2>Írj nekünk</h2>
+        <p class="urlap-bevezeto">
+          Az üzenetedre jellemzően egy munkanapon belül válaszolunk.
+        </p>
+
+        <!--
+          TODO (indulás előtt): cseréld le az access key-t a sajátodra.
+          Ingyenes, regisztráció: https://web3forms.com — az üzenet
+          a megadott e-mail címedre érkezik, backend nélkül.
+        -->
+        <form class="urlap" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="IDE-JON-A-WEB3FORMS-KULCS" />
+          <input type="hidden" name="subject" value="Új üzenet a merkisvabhus.hu oldalról" />
+          <input type="hidden" name="from_name" value="Mérki Sváb Hús – weboldal" />
+
+          <!-- Spamcsapda: ember nem tölti ki, robot igen -->
+          <input type="checkbox" name="botcheck" class="vizualis-rejtett" tabindex="-1" autocomplete="off" />
+
+          <div class="mezo">
+            <label for="nev">Neved <span aria-hidden="true">*</span></label>
+            <input id="nev" name="nev" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="mezo">
+            <label for="email">E-mail címed <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+
+          <div class="mezo">
+            <label for="telefon">Telefonszámod</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" />
+          </div>
+
+          <div class="mezo mezo--teljes">
+            <label for="uzenet">Üzeneted <span aria-hidden="true">*</span></label>
+            <textarea id="uzenet" name="uzenet" rows="6" required></textarea>
+          </div>
+
+          <div class="mezo mezo--teljes hozzajarulas">
+            <input id="gdpr" name="gdpr" type="checkbox" required />
+            <label for="gdpr">
+              Hozzájárulok, hogy a megadott adataimat a megkeresésem
+              megválaszolása céljából kezeljék. Részletek az
+              <a href={url('/adatkezelesi-tajekoztato/')}>adatkezelési tájékoztatóban</a>.
+            </label>
+          </div>
+
+          <div class="mezo--teljes">
+            <button type="submit" class="gomb">Üzenet küldése</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .oldal-cim { margin-block: var(--hely-2) var(--hely-3); }
+  .oldal-vezeto { max-width: var(--szeles-szoveg); }
+
+  .kapcsolat {
+    display: grid;
+    gap: var(--hely-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    margin-top: var(--hely-5);
+  }
+
+  .doboz {
+    background: var(--szen);
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    padding: var(--hely-3);
+  }
+
+  .doboz h2 {
+    font-size: var(--t-xs);
+    font-family: var(--betu-szoveg);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sargarez);
+    margin-bottom: var(--hely-3);
+  }
+
+  .adatok { margin: 0; display: grid; gap: var(--hely-2); }
+  .adatok > div {
+    display: grid;
+    gap: 0.2rem;
+    padding-bottom: var(--hely-2);
+    border-bottom: 1px solid color-mix(in srgb, var(--tolgy-vilagos) 55%, transparent);
+  }
+  .adatok > div:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .adatok dt {
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fust);
+  }
+  .adatok dd { margin: 0; color: var(--pergamen); }
+  .adatok a { text-decoration: none; transition: color var(--atmenet); }
+  .adatok a:hover { color: var(--parazs); }
+
+  .nyitva { grid-template-columns: 1fr auto; align-items: baseline; }
+  .nyitva dd { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .terkep-link {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: var(--t-xs);
+    color: var(--sargarez) !important;
+    letter-spacing: 0.06em;
+  }
+
+  .labjegyzet {
+    margin-top: var(--hely-3);
+    font-size: var(--t-xs);
+    color: var(--fust);
+    font-style: italic;
+  }
+
+  /* ---- Űrlap ---- */
+  .urlap-blokk { margin-top: var(--hely-5); max-width: var(--szeles-szoveg); }
+  .urlap-blokk h2 { margin-bottom: var(--hely-2); }
+  .urlap-bevezeto { color: var(--pergamen); margin-bottom: var(--hely-4); }
+
+  .urlap {
+    display: grid;
+    gap: var(--hely-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .mezo { display: grid; gap: 0.45rem; }
+  .mezo--teljes { grid-column: 1 / -1; }
+
+  .mezo label {
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fust);
+  }
+  .mezo label span { color: var(--paprika); }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea {
+    background: var(--szen);
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    padding: 0.75em 0.9em;
+    color: var(--tejszin);
+    transition: border-color var(--atmenet), background var(--atmenet);
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--paprika);
+    background: var(--tolgy);
+  }
+
+  textarea { resize: vertical; min-height: 8rem; }
+
+  .hozzajarulas {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .hozzajarulas label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--t-s);
+    color: var(--pergamen);
+    line-height: 1.5;
+  }
+  .hozzajarulas input { margin-top: 0.3rem; accent-color: var(--paprika); }
+</style>

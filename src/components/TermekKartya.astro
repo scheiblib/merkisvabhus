@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url as baseUrl } from '../utils/url';
+
+interface Props {
+  termek: CollectionEntry<'termekek'>;
+}
+
+const { termek } = Astro.props;
+const { nev, rovidLeiras, kiszereles, elerhetoseg, kep, kepAlt } = termek.data;
+const url = baseUrl(`/termekeink/${termek.id}/`);
+---
+
+<article class="kartya felbukkan" data-allapot={elerhetoseg}>
+  <a href={url} class="kartya__link">
+    <div class="kartya__kep-keret" style={`view-transition-name: termek-${termek.id}`}>
+      {
+        kep ? (
+          <Image
+            src={kep}
+            alt={kepAlt || nev}
+            widths={[320, 480, 720]}
+            sizes="(min-width: 60rem) 20rem, (min-width: 40rem) 45vw, 90vw"
+            class="kartya__kep"
+          />
+        ) : (
+          <div class="kartya__helyorzo" aria-hidden="true">
+            <span>Fotó hamarosan</span>
+          </div>
+        )
+      }
+
+      {
+        elerhetoseg !== 'állandó' && (
+          <span class="kartya__jelveny">{elerhetoseg}</span>
+        )
+      }
+    </div>
+
+    <div class="kartya__torzs">
+      <h3 class="kartya__nev">{nev}</h3>
+      <p class="kartya__leiras">{rovidLeiras}</p>
+      <p class="kartya__kiszereles">{kiszereles}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .kartya {
+    background: var(--szen);
+    border: 1px solid var(--tolgy-vilagos);
+    border-radius: var(--ív);
+    overflow: hidden;
+    transition: border-color var(--atmenet), transform var(--atmenet),
+      box-shadow var(--atmenet);
+  }
+
+  .kartya:hover {
+    border-color: color-mix(in srgb, var(--paprika) 55%, transparent);
+    transform: translateY(-4px);
+    box-shadow: var(--arnyek-mely);
+  }
+
+  .kartya__link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .kartya__kep-keret {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--tolgy);
+  }
+
+  .kartya__kep {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Hidegen indul, hover-re "felmelegszik" */
+    filter: saturate(0.75) brightness(0.9);
+    transform: scale(1.01);
+    transition: filter var(--atmenet), transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .kartya:hover .kartya__kep {
+    filter: saturate(1.05) brightness(1);
+    transform: scale(1.06);
+  }
+
+  .kartya__helyorzo {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--fust);
+    font-size: var(--t-xs);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 10px,
+        color-mix(in srgb, var(--tolgy-vilagos) 45%, transparent) 10px 11px
+      );
+  }
+
+  .kartya__jelveny {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--korom);
+    color: var(--sargarez);
+    border: 1px solid color-mix(in srgb, var(--sargarez) 45%, transparent);
+    padding: 0.3em 0.7em;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: var(--ív);
+  }
+
+  .kartya[data-allapot='elfogyott'] .kartya__kep { filter: grayscale(0.85) brightness(0.6); }
+  .kartya[data-allapot='elfogyott'] .kartya__jelveny { color: var(--fust); border-color: var(--fust); }
+
+  .kartya__torzs {
+    padding: var(--hely-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .kartya__nev {
+    font-size: var(--t-l);
+    transition: color var(--atmenet);
+  }
+
+  .kartya:hover .kartya__nev { color: var(--parazs); }
+
+  .kartya__leiras {
+    color: var(--pergamen);
+    font-size: var(--t-s);
+    flex: 1;
+  }
+
+  .kartya__kiszereles {
+    color: var(--fust);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-top: 1px solid color-mix(in srgb, var(--tolgy-vilagos) 60%, transparent);
+    padding-top: 0.75rem;
+  }
+</style>

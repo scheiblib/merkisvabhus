@@ -1,0 +1,76 @@
+---
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url, demo } from '../utils/url';
+import '../styles/global.css';
+
+interface Props {
+  cim: string;
+  leiras?: string;
+  /** Csak a nyitóoldalon rakjuk ki a cégnevet külön a title végére */
+  nyersCim?: boolean;
+}
+
+const { cim, leiras = site.leiras, nyersCim = false } = Astro.props;
+
+const teljesCim = nyersCim ? cim : `${cim} – ${site.nev}`;
+const kanonikus = new URL(Astro.url.pathname, Astro.site ?? site.url);
+
+// Helyi vállalkozás strukturált adat: ettől jelenik meg rendesen
+// a Google helyi találatai és a térkép között.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: site.nev,
+  description: site.leiras,
+  url: site.url,
+  telephone: site.telefon,
+  email: site.email,
+  servesCuisine: 'Sváb füstölt húsáru',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.cim.utca,
+    addressLocality: site.cim.varos,
+    postalCode: site.cim.iranyitoszam,
+    addressCountry: site.cim.orszag,
+  },
+};
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    {demo && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={kanonikus} />
+
+    <title>{teljesCim}</title>
+    <meta name="description" content={leiras} />
+    <meta name="theme-color" content="#130f0d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nev} />
+    <meta property="og:title" content={teljesCim} />
+    <meta property="og:description" content={leiras} />
+    <meta property="og:url" content={kanonikus} />
+    <meta property="og:locale" content="hu_HU" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <slot name="fej" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+
+  <body>
+    <a class="ugras-link" href="#fo">Ugrás a tartalomra</a>
+    <Header />
+    <main id="fo">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

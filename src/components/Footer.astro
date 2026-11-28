@@ -1,0 +1,98 @@
+---
+import { url } from '../utils/url';
+import { site } from '../data/site';
+const ev = new Date().getFullYear();
+---
+
+<footer class="lablec">
+  <div class="keret lablec__racs">
+    <div>
+      <p class="lablec__marka">Mérki Sváb Hús</p>
+      <p class="lablec__mottó">{site.szlogen}</p>
+    </div>
+
+    <div>
+      <h2 class="lablec__cim">Elérhetőség</h2>
+      <address class="lablec__cimek">
+        {site.cim.iranyitoszam} {site.cim.varos}, {site.cim.utca}<br />
+        <a href={`tel:${site.telefonLink}`}>{site.telefon}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+    </div>
+
+    <div>
+      <h2 class="lablec__cim">Oldalak</h2>
+      <ul class="lablec__lista">
+        <li><a href={url('/termekeink/')}>Termékeink</a></li>
+        <li><a href={url('/rolunk/')}>Rólunk</a></li>
+        <li><a href={url('/kapcsolat/')}>Kapcsolat</a></li>
+        <li><a href={url('/impresszum/')}>Impresszum</a></li>
+        <li><a href={url('/adatkezelesi-tajekoztato/')}>Adatkezelési tájékoztató</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="keret lablec__alj">
+    <p>© {ev} Mérki Sváb Hús. Minden jog fenntartva.</p>
+  </div>
+</footer>
+
+<style>
+  .lablec {
+    margin-top: auto;
+    background: var(--szen);
+    border-top: 1px solid var(--tolgy-vilagos);
+    padding-top: var(--hely-5);
+    font-size: var(--t-s);
+  }
+
+  .lablec__racs {
+    display: grid;
+    gap: var(--hely-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    padding-bottom: var(--hely-4);
+  }
+
+  .lablec__marka {
+    font-family: var(--betu-display);
+    font-size: var(--t-l);
+    font-weight: 600;
+  }
+
+  .lablec__mottó {
+    color: var(--fust);
+    font-style: italic;
+    font-family: var(--betu-display);
+    margin-top: 0.4em;
+  }
+
+  .lablec__cim {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sargarez);
+    font-family: var(--betu-szoveg);
+    margin-bottom: var(--hely-2);
+  }
+
+  .lablec__cimek { font-style: normal; color: var(--pergamen); line-height: 1.9; }
+
+  .lablec__lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.9;
+    color: var(--pergamen);
+  }
+
+  .lablec__alj {
+    border-top: 1px solid color-mix(in srgb, var(--tolgy-vilagos) 60%, transparent);
+    padding-block: var(--hely-3);
+    color: var(--fust);
+    font-size: var(--t-xs);
+  }
+
+  a { text-decoration: none; transition: color var(--atmenet); }
+  a:hover { color: var(--parazs); }
+</style>

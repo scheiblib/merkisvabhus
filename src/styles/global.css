@@ -1,0 +1,314 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+
+/* ============================================================
+   MÉRKI SVÁB HÚS — design system
+   Sötét, meleg, füstös. Kevés szabály, következetesen használva.
+   ============================================================ */
+
+:root {
+  /* --- Szín: a füstölőkamra palettája --- */
+  --korom: #130f0d;          /* legsötétebb: korom */
+  --szen: #1c1614;           /* felületek */
+  --tolgy: #2b211b;          /* emelt felületek */
+  --tolgy-vilagos: #3d2e24;  /* szegélyek */
+  --paprika: #c0472a;        /* akcentus: fűszerpaprika */
+  --paprika-melyebb: #93331d;
+  --parazs: #e0732f;         /* hover, parázs */
+  --sargarez: #c9a227;       /* finom arany részletek */
+  --tejszin: #f4ece0;        /* fő szövegszín */
+  --pergamen: #d9c9b0;       /* másodlagos szöveg */
+  --fust: #8d7f72;           /* halvány szöveg */
+
+  --hatter: var(--korom);
+  --szoveg: var(--tejszin);
+
+  /* --- Tipográfia --- */
+  --betu-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --betu-szoveg: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Folyékony méretezés: 360px-tól 1440px-ig skálázódik */
+  --t-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --t-s: clamp(0.9rem, 0.87rem + 0.15vw, 1rem);
+  --t-m: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --t-l: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --t-xl: clamp(1.7rem, 1.4rem + 1.5vw, 2.6rem);
+  --t-2xl: clamp(2.2rem, 1.6rem + 3vw, 4.2rem);
+  --t-3xl: clamp(2.8rem, 1.8rem + 5vw, 6rem);
+
+  /* --- Ritmus --- */
+  --hely-1: 0.5rem;
+  --hely-2: 1rem;
+  --hely-3: 1.5rem;
+  --hely-4: 2.5rem;
+  --hely-5: 4rem;
+  --hely-6: clamp(4rem, 10vw, 8rem);
+
+  --szeles: 78rem;
+  --szeles-szoveg: 42rem;
+
+  --ív: 2px; /* szándékosan szögletes: ez egy hentespult, nem egy app */
+
+  --arnyek-lagy: 0 2px 8px rgb(0 0 0 / 0.4);
+  --arnyek-mely: 0 18px 50px -12px rgb(0 0 0 / 0.75);
+
+  --atmenet: 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ------------------------------------------------------------
+   Reset
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--hatter);
+  color: var(--szoveg);
+  font-family: var(--betu-szoveg);
+  font-size: var(--t-m);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+img, picture, svg, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+/* ------------------------------------------------------------
+   Szemcsés papírtextúra az egész oldalon.
+   SVG zaj data-URI-ként: nincs extra kérés, nincs képfájl.
+   ------------------------------------------------------------ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------
+   Tipográfia
+   ------------------------------------------------------------ */
+h1, h2, h3, h4 {
+  font-family: var(--betu-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;        /* nincs árva szó a címsorokban */
+  font-optical-sizing: auto;
+}
+
+h1 { font-size: var(--t-2xl); }
+h2 { font-size: var(--t-xl); }
+h3 { font-size: var(--t-l); }
+
+p { text-wrap: pretty; }
+
+a { color: inherit; text-decoration-color: color-mix(in srgb, var(--paprika) 60%, transparent); text-underline-offset: 0.25em; }
+a:hover { text-decoration-color: var(--parazs); }
+
+:focus-visible {
+  outline: 2px solid var(--sargarez);
+  outline-offset: 3px;
+  border-radius: var(--ív);
+}
+
+::selection { background: var(--paprika); color: var(--tejszin); }
+
+/* Kézzel írt hatású felső kisbetűs címke */
+.cimke {
+  font-family: var(--betu-szoveg);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sargarez);
+  display: flex;
+  align-items: center;
+  gap: var(--hely-2);
+}
+.cimke::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--sargarez) 50%, transparent), transparent);
+}
+.cimke--kozep { justify-content: center; }
+.cimke--kozep::after, .cimke--kozep::before {
+  content: '';
+  flex: 0 1 4rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--sargarez) 45%, transparent);
+}
+
+.vezeto {
+  font-size: var(--t-l);
+  line-height: 1.5;
+  color: var(--pergamen);
+  font-family: var(--betu-display);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------
+   Elrendezés
+   ------------------------------------------------------------ */
+.keret {
+  width: min(100% - 2.5rem, var(--szeles));
+  margin-inline: auto;
+}
+
+.szakasz { padding-block: var(--hely-6); }
+
+.szakasz--tolgy {
+  background: var(--szen);
+  position: relative;
+}
+
+/* Szakadt papírszél — a füstölőpapír hatás */
+.szakasz--szakadt {
+  --szakadt: polygon(0 1.2rem, 8% 0.3rem, 19% 1rem, 31% 0.2rem, 44% 0.9rem,
+    57% 0.1rem, 68% 0.8rem, 81% 0.2rem, 92% 0.9rem, 100% 0.3rem,
+    100% 100%, 0 100%);
+  clip-path: var(--szakadt);
+}
+
+.szoveg-oszlop { max-width: var(--szeles-szoveg); }
+
+.racs {
+  display: grid;
+  gap: var(--hely-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* ------------------------------------------------------------
+   Gombok
+   ------------------------------------------------------------ */
+.gomb {
+  --gomb-bg: var(--paprika);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.6em;
+  background: var(--gomb-bg);
+  color: var(--tejszin);
+  border: 1px solid transparent;
+  border-radius: var(--ív);
+  font-size: var(--t-s);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--atmenet), transform var(--atmenet), box-shadow var(--atmenet);
+}
+.gomb:hover {
+  --gomb-bg: var(--parazs);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px var(--paprika-melyebb);
+}
+.gomb:active { transform: translateY(0); }
+
+.gomb--halvany {
+  --gomb-bg: transparent;
+  border-color: color-mix(in srgb, var(--pergamen) 35%, transparent);
+  color: var(--pergamen);
+}
+.gomb--halvany:hover {
+  --gomb-bg: color-mix(in srgb, var(--tejszin) 8%, transparent);
+  border-color: var(--pergamen);
+  color: var(--tejszin);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------
+   Görgetésre induló animáció — tiszta CSS, nulla JavaScript.
+   Ha a böngésző nem tudja, egyszerűen látszik minden. Rendben van.
+   ------------------------------------------------------------ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .felbukkan {
+      animation: felbukkan-kf linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes felbukkan-kf {
+  from { opacity: 0; transform: translateY(2.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------
+   Oldalak közti átmenet: a termékfotó "átúszik" a részletes oldalra.
+   Natív, JS nélkül.
+   ------------------------------------------------------------ */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: 180ms ease-out both halvanyul-ki; }
+  ::view-transition-new(root) { animation: 320ms ease-in both halvanyul-be; }
+}
+
+@keyframes halvanyul-ki { to { opacity: 0; } }
+@keyframes halvanyul-be { from { opacity: 0; } }
+
+/* ------------------------------------------------------------
+   Mozgáscsökkentés — kötelező, nem opcionális
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   Segédosztályok
+   ------------------------------------------------------------ */
+.vizualis-rejtett {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ugras-link {
+  position: absolute;
+  left: var(--hely-2);
+  top: -4rem;
+  z-index: 100;
+  background: var(--paprika);
+  color: var(--tejszin);
+  padding: 0.75em 1.25em;
+  border-radius: var(--ív);
+  text-decoration: none;
+  transition: top var(--atmenet);
+}
+.ugras-link:focus { top: var(--hely-2); }

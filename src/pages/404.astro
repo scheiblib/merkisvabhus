@@ -1,0 +1,28 @@
+---
+import { url } from '../utils/url';
+import Base from '../layouts/Base.astro';
+---
+
+<Base cim="Az oldal nem található" leiras="A keresett oldal nem található.">
+  <section class="szakasz hiba">
+    <div class="keret">
+      <p class="cimke cimke--kozep">404</p>
+      <h1>Ez a darab elfogyott</h1>
+      <p>
+        A keresett oldal nincs meg. Lehet, hogy elírás történt, vagy régi
+        linkre kattintottál.
+      </p>
+      <div class="hiba__gombok">
+        <a href={url('/')} class="gomb">Vissza a főoldalra</a>
+        <a href={url('/termekeink/')} class="gomb gomb--halvany">Termékeink</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hiba { text-align: center; display: grid; place-items: center; min-height: 60svh; }
+  .hiba h1 { margin-block: var(--hely-3); }
+  .hiba p { color: var(--pergamen); max-width: 32rem; margin-inline: auto; }
+  .hiba__gombok { display: flex; gap: var(--hely-2); justify-content: center; flex-wrap: wrap; margin-top: var(--hely-4); }
+</style>

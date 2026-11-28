@@ -1,0 +1,114 @@
+---
+import { site, nav } from '../data/site';
+import { url, stripBase } from '../utils/url';
+
+const utvonal = stripBase(Astro.url.pathname);
+const aktiv = (href: string) =>
+  href === '/' ? utvonal === '/' : utvonal.startsWith(href.replace(/\/$/, ''));
+---
+
+<header class="fejlec">
+  <div class="keret fejlec__sor">
+    <a href={url('/')} class="fejlec__marka" aria-label={`${site.nev} – nyitóoldal`}>
+      <span class="fejlec__marka-fo">Mérki</span>
+      <span class="fejlec__marka-mellek">Sváb Hús</span>
+    </a>
+
+    <nav aria-label="Főmenü">
+      <ul class="fejlec__menu">
+        {
+          nav.map((elem) => (
+            <li>
+              <a href={url(elem.href)} aria-current={aktiv(elem.href) ? 'page' : undefined}>
+                {elem.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .fejlec {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--korom) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid color-mix(in srgb, var(--tolgy-vilagos) 70%, transparent);
+  }
+
+  .fejlec__sor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hely-3);
+    flex-wrap: wrap;
+    padding-block: 0.9rem;
+  }
+
+  .fejlec__marka {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    font-family: var(--betu-display);
+  }
+
+  .fejlec__marka-fo {
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .fejlec__marka-mellek {
+    font-family: var(--betu-szoveg);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sargarez);
+    margin-top: 0.35em;
+  }
+
+  .fejlec__menu {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .fejlec__menu a {
+    position: relative;
+    text-decoration: none;
+    font-size: var(--t-s);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--pergamen);
+    padding-block: 0.35em;
+    transition: color var(--atmenet);
+  }
+
+  /* Alulról kinövő parázs-vonal */
+  .fejlec__menu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--paprika);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--atmenet);
+  }
+
+  .fejlec__menu a:hover { color: var(--tejszin); }
+  .fejlec__menu a:hover::after,
+  .fejlec__menu a[aria-current='page']::after { transform: scaleX(1); }
+  .fejlec__menu a[aria-current='page'] { color: var(--tejszin); }
+</style>
