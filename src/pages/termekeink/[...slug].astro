@@ -43,22 +43,24 @@ const termekJsonLd = {
       </nav>
 
       <div class="termek">
-        <div class="termek__media" style={`view-transition-name: termek-${termek.id}`}>
-          {
-            d.kep ? (
-              <Image
-                src={d.kep}
-                alt={d.kepAlt || d.nev}
-                widths={[480, 800, 1200]}
-                sizes="(min-width: 60rem) 34rem, 92vw"
-                class="termek__kep"
-              />
-            ) : (
-              <div class="termek__helyorzo" aria-hidden="true">
-                <span>Fotó hamarosan</span>
-              </div>
-            )
-          }
+        <div class="termek__media-cella">
+          <div class="termek__media" style={`view-transition-name: termek-${termek.id}`}>
+            {
+              d.kep ? (
+                <Image
+                  src={d.kep}
+                  alt={d.kepAlt || d.nev}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 60rem) 34rem, 92vw"
+                  class="termek__kep"
+                />
+              ) : (
+                <div class="termek__helyorzo" aria-hidden="true">
+                  <span>Fotó hamarosan</span>
+                </div>
+              )
+            }
+          </div>
         </div>
 
         <div class="termek__fo">
@@ -130,7 +132,8 @@ const termekJsonLd = {
         'adatok fo';
       column-gap: var(--hely-5);
     }
-    .termek__media { grid-area: media; position: sticky; top: 6rem; }
+    .termek__media-cella { grid-area: media; align-self: stretch; }
+    .termek__media { position: sticky; top: 6rem; }
     .termek__fo { grid-area: fo; }
     .termek__adatok { grid-area: adatok; }
   }
